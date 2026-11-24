@@ -16,6 +16,7 @@
       ../modules/obs.nix
       ../modules/claude-code.nix
       ../modules/antigravity.nix
+      ../modules/android.nix
     ];
 
   # Bootloader.
