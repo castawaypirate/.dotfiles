@@ -59,7 +59,7 @@ in
     packages = with pkgs; [
       transmission_4-qt
       docker
-      dotnet-sdk
+      dotnet-sdk_10
       kdePackages.kate
       phpPackages.composer
       ghostty
