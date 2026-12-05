@@ -132,6 +132,15 @@ in
 
   nixpkgs.config.allowUnfree = true;
 
+  # Keep the nix store from filling the disk: weekly GC of generations older than 14 days,
+  # and hard-link identical files in the store as they're added.
+  nix.gc = {
+    automatic = true;
+    dates = "weekly";
+    options = "--delete-older-than 14d";
+  };
+  nix.settings.auto-optimise-store = true;
+
   environment.systemPackages = with pkgs; [
     # SDDM (login screen after logout) runs as the sddm user and can't read ~/Pictures,
     # so give the breeze theme a background from the nix store.
