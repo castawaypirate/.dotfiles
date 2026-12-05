@@ -24,7 +24,11 @@
   boot.loader.grub.device = "/dev/sda";
   boot.loader.grub.useOSProber = true;
 
-  networking.hostName = "machine440"; 
+  networking.hostName = "machine440";
+
+  # Haswell (HD 4400) VA-API: hardware H.264 encode for OBS, decode for players.
+  # Pre-Broadwell needs the i965 driver; intel-media-driver (iHD) won't work here
+  hardware.graphics.extraPackages = [ pkgs.intel-vaapi-driver ];
 
   # MariaDB (MySQL-compatible)
   services.mysql = {
